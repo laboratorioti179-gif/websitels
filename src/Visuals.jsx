@@ -1,4 +1,4 @@
-import React, {useState} from 'react';
+import React from 'react';
 import {Icon} from './icons.jsx';
 import {BrandSymbol} from './BrandSymbol.jsx';
 
@@ -11,45 +11,23 @@ export function HeroVisual(){return <div className="hero-visual" aria-hidden="tr
   <div className="satellite sat-c"><Icon name="phone"/><div><small>03 / APROXIMAR</small><b>Aplicativos</b></div><i/></div>
   <div className="satellite sat-d"><Icon name="globe"/><div><small>04 / DESTACAR</small><b>Sites</b></div><i/></div>
   <div className="particle p1"/><div className="particle p2"/><div className="particle p3"/><div className="particle p4"/>
-  </div><div className="visual-caption"><span className="status-dot"/> ECOSSISTEMA DIGITAL <span>LS / 01</span></div>
+  </div><div className="visual-caption">ECOSSISTEMA DIGITAL <span>LS / 01</span></div>
 </div>}
-// Camadas conceituais de arquitetura: cada serviço é uma composição distinta.
+// The service illustrations are assembled by default. Process copy is only revealed on interaction.
 const architecture = {
-  automacoes: [
-    ['message','Entrada','WhatsApp, texto e áudio',['Mensagem','Áudio']],
-    ['spark','Inteligência artificial','Interpretação e qualificação',['IA','Decisão']],
-    ['workflow','Integrações','CRM, estoque e ferramentas',['CRM','Estoque']],
-    ['chart','Resultado','Registro, resposta e relatórios',['Dados','Relatórios']],
-  ],
-  sistemas: [
-    ['chart','Painel de gestão','Indicadores e operações',['Vendas','KPIs']],
-    ['layers','Regras de negócio','Processos e controle de acesso',['Regras','Acessos']],
-    ['workflow','Integrações','Comunicação entre sistemas',['API','Serviços']],
-    ['box','Base de dados','Registros centralizados',['Clientes','Dados']],
-  ],
-  aplicativos: [
-    ['phone','Interface mobile','Telas, navegação e experiência',['Android','iOS / Web']],
-    ['user','Experiência do usuário','Perfil, agenda e serviços',['Perfil','Agenda']],
-    ['bolt','Serviços do aplicativo','Notificações e operações',['Alertas','API']],
-    ['shield','Dados e acesso','Autenticação e sincronização',['Login','Dados']],
-  ],
-  sites: [
-    ['globe','Experiência visual','Design, conteúdo e animações',['Desktop','Mobile']],
-    ['code','Interface responsiva','Componentes e interações',['UI','React']],
-    ['search','Visibilidade digital','SEO e desempenho',['SEO','Performance']],
-    ['message','Conversão','Contato e captação de clientes',['WhatsApp','Leads']],
-  ],
+  automacoes: [['message','Cliente envia mensagem','Texto ou áudio pelo WhatsApp'],['spark','IA entende o pedido','Identifica a necessidade do cliente'],['workflow','Executa o processo','Consulta estoque, CRM ou agenda'],['check','Responde e registra','Retorno ao cliente e registro da operação']],
+  sistemas: [['chart','Usuário acessa o painel','Consulta vendas e indicadores'],['layers','Sistema aplica as regras','Organiza processos e permissões'],['workflow','Integra ferramentas','Sincroniza informações e serviços'],['box','Atualiza os dados','Registros centralizados para gestão']],
+  aplicativos: [['phone','Usuário abre o aplicativo','Navega pela interface'],['user','Seleciona uma função','Perfil, agenda ou serviço'],['bolt','App processa a ação','Executa a operação e integra APIs'],['shield','Sincroniza e confirma','Dados atualizados e retorno ao usuário']],
+  sites: [['globe','Visitante acessa o site','Experiência em desktop ou mobile'],['code','Explora a marca','Conteúdo, design e navegação'],['search','Encontra a solução','Informações claras e chamadas à ação'],['message','Entra em contato','Conversão via WhatsApp ou outro canal']],
 };
-export function ServiceVisual({id}){
-  const [exploded,setExploded]=useState(true);
-  const layers=architecture[id] || architecture.automacoes;
-  return <div className="exploded-demo">
-    <div className="exploded-toolbar"><div><small>ARQUITETURA DA SOLUÇÃO</small><strong>{exploded?'Vista explodida':'Vista integrada'}</strong></div><button type="button" className="exploded-toggle" aria-pressed={exploded} onClick={()=>setExploded(v=>!v)}><Icon name="layers" size={17}/>{exploded?'Montar':'Explodir'}</button></div>
-    <div className={`exploded-stage ${exploded?'is-exploded':'is-assembled'}`} aria-label={exploded?'Quatro camadas separadas':'Quatro camadas reunidas'}>
-      {layers.map(([icon,title,description,tags],i)=><div className="exploded-layer" key={title} style={{'--i':i,'--z':4-i}} aria-hidden={!exploded&&i!==0}>
-        <div className="exploded-layer-face"><span className="exploded-icon"><Icon name={icon} size={25}/></span><div className="exploded-layer-copy"><small>CAMADA 0{i+1}</small><strong>{title}</strong><span>{description}</span></div><div className="exploded-tags" aria-hidden="true">{tags.map(tag=><span key={tag}>{tag}</span>)}</div></div>
+export function ServiceVisual({id,open}){
+  const layers=architecture[id]||architecture.automacoes;
+  return <div className={`flow-demo ${open?'flow-open':'flow-closed'}`} id={`flow-${id}`}>
+    <div className="flow-stack" aria-hidden={!open}>
+      {layers.map(([icon,title,description],i)=><div className="flow-layer" key={title} style={{'--i':i,'--z':4-i}}>
+        <div className="flow-drift"><div className="flow-face"><span className="flow-icon"><Icon name={icon} size={23}/></span><span className="flow-copy"><strong>{title}</strong><small>{description}</small></span></div></div>
       </div>)}
+      <span className="flow-cover" aria-hidden="true"><Icon name={layers[0][0]} size={42}/></span>
     </div>
-    <div className="exploded-note" aria-live="polite"><span className="status-dot"/>{exploded?'4 camadas · 1 solução conectada':'Camadas integradas em uma única experiência'}</div>
   </div>
 }

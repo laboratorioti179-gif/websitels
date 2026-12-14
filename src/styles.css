@@ -110,3 +110,74 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:1100px) and (min-width:851px){.exploded-tags{display:none}.exploded-layer{width:89%;left:5.5%}}
 @media(max-width:480px){.exploded-demo{padding:12px 9px}.exploded-toolbar{padding:0 5px}.exploded-toolbar strong{font-size:17px}.exploded-toolbar small{font-size:8px;letter-spacing:.6px}.exploded-stage{height:338px;--layer-gap:76px;--layer-height:76px;--layer-top:19px;margin:0}.exploded-layer{width:90%;left:5%;transform:translateX(calc((var(--i) - 1.5)*5px)) rotateX(20deg) rotateZ(-4deg)}.exploded-layer-face{padding:8px 11px;gap:9px}.exploded-icon{width:36px;height:36px;flex-basis:36px}.exploded-icon svg{width:21px;height:21px}.exploded-layer-copy strong{font-size:14px}.exploded-layer-copy>span{font-size:10px}.exploded-tags{display:none}.is-assembled .exploded-layer{top:calc(115px + var(--i)*10px)}.exploded-note{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.exploded-layer{transition:none!important}}
+
+/* V5 — continuous robotic journey and interaction-driven exploded views. */
+.circuit-background{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#071426;--journey:0}
+.circuit-fallback,.circuit-background video,.circuit-shade{position:absolute;inset:0;width:100%;height:100%}
+.circuit-fallback{background:radial-gradient(ellipse at 50% 48%,#12365a22,transparent 65%),url('/circuito-robo.svg') center/cover no-repeat;transform:scale(calc(1 + var(--journey)*.75)) translateY(calc(var(--journey)*-3%));transform-origin:50% 48%;opacity:.82}
+.circuit-background video{object-fit:cover;object-position:center;opacity:0;transition:opacity .45s ease;display:block}
+.circuit-background.has-video video{opacity:1}
+.circuit-background.has-video .circuit-fallback{opacity:0}
+.circuit-shade{background:linear-gradient(90deg,rgba(7,20,38,.86),rgba(7,20,38,.56) 54%,rgba(7,20,38,.68)),linear-gradient(0deg,#0714269c,transparent 50%,#07142650)}
+main,.footer{position:relative;z-index:1}
+.hero-bg{background:radial-gradient(ellipse at 76% 48%,#12365a60,transparent 60%)}.hero-bg:after{display:none}
+.hero,.solutions,.process,.about,.faq{background:transparent}
+.solutions,.faq{background:linear-gradient(110deg,#07142650,#12365a23)}
+.process,.about{background:linear-gradient(110deg,#07142699,#12365a46)}
+.footer{background:#071426d9}
+.hero-kicker,.status-dot,.satellite i,.particle,.scroll-hint,.ticker{display:none!important}
+.hero h1,.section h2,.hero-copy>p,.section-heading>p,.about-copy>p{ text-shadow:0 2px 20px #071426c0 }
+.service-interaction-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;scroll-margin-top:24px}
+.service-interaction{position:relative;isolation:isolate;min-width:0;min-height:395px;padding:22px 24px 58px;background:linear-gradient(145deg,#12365ad9,#0a2037dd);border-radius:20px;overflow:hidden;transition:background .4s,box-shadow .4s;box-shadow:0 14px 40px #030c1830}
+.service-interaction.is-open{background:linear-gradient(145deg,#12365af2,#0a2037f5);box-shadow:0 15px 45px #030c1870}
+.service-trigger{width:100%;display:flex;align-items:center;gap:13px;padding:0;border:0;color:var(--ls-ink);background:none;text-align:left;position:relative;z-index:8;cursor:pointer}
+.service-trigger-title{font-size:clamp(18px,2.1vw,27px);font-weight:750;letter-spacing:-.035em;flex:1}
+.service-interaction-icon{display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:12px;background:#1b4973;color:var(--ls-impact)}
+.service-chevron{flex:none;color:var(--ls-impact);transition:transform .4s}.is-open .service-chevron{transform:rotate(180deg)}
+.flow-demo{height:253px;position:relative;margin-top:9px;overflow:hidden}
+.flow-stack{position:relative;height:100%;perspective:850px;isolation:isolate;--flow-gap:58px;--flow-height:54px}
+.flow-layer{position:absolute;z-index:var(--z);width:84%;left:8%;height:var(--flow-height);top:calc(91px + var(--i)*8px);transform:rotateX(27deg) rotateZ(-6deg) scale(.76);transition:top .65s cubic-bezier(.2,.8,.2,1),transform .65s cubic-bezier(.2,.8,.2,1);}
+.flow-face{height:100%;display:flex;align-items:center;gap:11px;padding:6px 12px;border-radius:10px;background:linear-gradient(135deg,#28567e,#163b5b);box-shadow:0 5px 0 #0b2138,0 8px 0 #08192c,0 12px 20px #020d1e44}
+.flow-layer:nth-child(2) .flow-face{background:linear-gradient(135deg,#214a72,#153b5e)}.flow-layer:nth-child(3) .flow-face{background:linear-gradient(135deg,#1d4166,#123250)}.flow-layer:nth-child(4) .flow-face{background:linear-gradient(135deg,#1b3856,#102941)}
+.flow-icon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:9px;background:#0b223b99;color:var(--ls-impact)}
+.flow-copy{display:grid;gap:2px;min-width:0}.flow-copy strong{font-size:14px;color:#eef6ff;line-height:1.15}.flow-copy small{font-size:11px;line-height:1.2;color:#c4d8e9}
+.flow-copy,.flow-icon{opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.flow-cover{position:absolute;z-index:5;top:80px;left:50%;transform:translateX(-50%);color:var(--ls-impact);filter:drop-shadow(0 0 13px #49c9ff77);transition:opacity .2s;pointer-events:none}
+.flow-open .flow-layer{top:calc(8px + var(--i)*var(--flow-gap));transform:rotateX(9deg) rotateZ(-2deg) translateX(calc((var(--i) - 1.5)*5px))}
+.flow-open .flow-copy,.flow-open .flow-icon{opacity:1;visibility:visible;transition:opacity .3s .22s,visibility .3s .22s}.flow-open .flow-cover{opacity:0}
+.service-summary{position:absolute;left:24px;right:24px;bottom:58px;font-size:13px;line-height:1.5;color:#bfd1e5;transition:opacity .2s;pointer-events:none}
+.is-open .service-summary{opacity:0;visibility:hidden}
+.service-contact{position:absolute;bottom:20px;left:24px;right:24px;display:flex;align-items:center;justify-content:space-between;color:var(--ls-impact);font-size:13px;font-weight:700;padding:8px 0;z-index:7}
+.interaction-hint{font-size:12px;color:#adc2da;text-align:center;margin-top:18px}
+@media(max-width:850px){.service-interaction-grid{gap:12px}.service-interaction{padding:17px 15px 58px}.service-summary,.service-contact{left:15px;right:15px}.flow-layer{width:94%;left:3%}.circuit-shade{background:#071426b3}}
+@media(max-width:620px){.service-interaction-grid{grid-template-columns:1fr}.service-interaction{min-height:390px}.service-trigger-title{font-size:22px}.flow-layer{width:90%;left:5%}.flow-copy strong{font-size:13px}.flow-copy small{font-size:11px}.service-summary{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.circuit-fallback{transform:none}.flow-layer,.flow-copy,.flow-icon,.flow-cover{transition:none!important}}
+
+/* V6 — zero-gravity service architecture. Separation and drifting use independent
+   transform layers, so opening/closing is reversible and never restarts the lift. */
+.service-interaction{min-height:425px;transition:background .65s ease,box-shadow .8s ease}
+.service-interaction.is-open{box-shadow:0 22px 60px #020b1670,0 0 34px #49c9ff0b}
+.flow-demo{height:278px;overflow:hidden}
+.flow-stack{--flow-gap:65px;--flow-height:54px;perspective:1050px}
+.flow-layer{top:10px;transform:translate3d(0,calc(90px + var(--i)*8px),0) rotateX(27deg) rotateZ(-6deg) scale(.76);transform-origin:center;transition:transform 1.05s cubic-bezier(.22,1,.36,1);transition-delay:calc((3 - var(--i))*45ms);will-change:transform}
+.flow-open .flow-layer{top:10px;transform:translate3d(calc((var(--i) - 1.5)*5px),calc(var(--i)*var(--flow-gap)),0) rotateX(9deg) rotateZ(-2deg) scale(1);transition-delay:calc(var(--i)*65ms)}
+.flow-drift{height:100%;transform:translate3d(0,0,0);animation:ls-layer-drift 4.8s ease-in-out infinite;animation-delay:calc(var(--i)*-.92s);animation-play-state:running}
+/* An animated amplitude keeps the drift continuous even when rapidly toggled. */
+@property --ls-drift-amplitude{syntax:'<number>';inherits:true;initial-value:0}
+.flow-stack{--ls-drift-amplitude:0;transition:--ls-drift-amplitude .85s cubic-bezier(.22,1,.36,1)}
+.flow-open .flow-stack{--ls-drift-amplitude:1;transition:--ls-drift-amplitude 1s .32s ease}
+@keyframes ls-layer-drift{
+  0%,100%{transform:translate3d(0,calc(-2px * var(--ls-drift-amplitude)),0) rotate(0deg)}
+  50%{transform:translate3d(calc(1.4px * var(--ls-drift-amplitude)),calc(3px * var(--ls-drift-amplitude)),0) rotate(calc(.25deg * var(--ls-drift-amplitude)))}
+}
+.flow-face{transition:box-shadow .85s ease;box-shadow:0 5px 0 #0b2138,0 8px 0 #08192c,0 12px 20px #020d1e44}
+.flow-open .flow-face{box-shadow:0 5px 0 #0b2138,0 8px 0 #08192c,0 18px 26px #020d1e66,0 0 15px #49c9ff10}
+.flow-copy,.flow-icon{transform:translateY(4px);transition:opacity .2s ease,transform .3s ease,visibility .2s}
+.flow-open .flow-copy,.flow-open .flow-icon{transform:translateY(0);transition:opacity .48s ease,transform .65s cubic-bezier(.22,1,.36,1),visibility .48s;transition-delay:calc(.22s + var(--i)*65ms)}
+.flow-cover{top:90px;transition:opacity .42s ease,transform .65s cubic-bezier(.22,1,.36,1)}
+.flow-open .flow-cover{transform:translate(-50%,-14px) scale(.9)}
+.circuit-fallback{background:radial-gradient(ellipse at 50% 48%,#12365a22,transparent 65%),url('/circuito-robo-poster.webp') center/cover no-repeat,url('/circuito-robo.svg') center/cover no-repeat}
+.circuit-shade{background:linear-gradient(90deg,rgba(7,20,38,.82),rgba(7,20,38,.42) 54%,rgba(7,20,38,.60)),linear-gradient(0deg,#07142680,transparent 50%,#07142650)}
+@media(max-width:850px){.circuit-shade{background:#07142696}}
+@media(max-width:620px){.service-interaction{min-height:415px}}
+@media(prefers-reduced-motion:reduce){.flow-layer,.flow-stack,.flow-face,.flow-copy,.flow-icon,.flow-cover{transition:none!important}.flow-drift{animation:none!important;transform:none!important}}
