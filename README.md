@@ -1,6 +1,6 @@
 # LS Tecnologia — site cinematográfico
 
-Projeto React + Vite, com CSS autoral e animações, sem bibliotecas visuais externas. O logo LS em texto é provisório. Os quatro exemplos visuais são demonstrações conceituais, não produtos conectados a dados reais.
+Projeto React + Vite, com CSS autoral e animações, sem bibliotecas visuais externas. O símbolo oficial LS está em public/ls-symbol.webp. Os quatro exemplos visuais são demonstrações conceituais, não produtos conectados a dados reais.
 
 ## Rodar no computador
 
@@ -22,7 +22,7 @@ npm run preview
 
 ## Configurar contato
 
-Copie `.env.example` para `.env.local`. Preencha `VITE_LS_WHATSAPP` com o número oficial, somente dígitos (55 + DDD + número); `VITE_LS_EMAIL` e `VITE_LS_INSTAGRAM` são opcionais. Reinicie o Vite. Na Vercel, cadastre essas mesmas variáveis em Settings > Environment Variables e faça um novo deploy. Se nenhum canal for configurado, o formulário prepara uma mensagem copiável e não simula envio. Não há backend nem coleta de dados neste projeto.
+O WhatsApp oficial está configurado em `src/config.js` como `5511988241182`. O botão Vamos conversar abre diretamente a conversa. Para configurar e-mail ou Instagram opcionais, copie `.env.example` para `.env.local` ou adicione `VITE_LS_EMAIL` e `VITE_LS_INSTAGRAM` na Vercel. O formulário compõe uma mensagem para o WhatsApp; não há backend nem coleta de dados neste projeto.
 
 ## GitHub
 
@@ -51,3 +51,8 @@ Importe o repositório em Add New > Project. O preset é Vite; build `npm run bu
 - `index.html`: SEO inicial e metadados.
 
 As imagens e telas são construídas em CSS/SVG/React, sem downloads ou fontes de terceiros. As animações respeitam a preferência de movimento reduzido. Antes da publicação, revise os textos, substitua o logotipo provisório pela marca oficial e configure os contatos.
+
+## V4
+- WhatsApp oficial: https://wa.me/5511988241182 (configuração fixa, inclusive no botão do menu).
+- Remoção de grades, órbitas, divisórias e contornos decorativos.
+- Vistas explodidas interativas em CSS para os quatro serviços.

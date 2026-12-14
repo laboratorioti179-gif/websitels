@@ -1,7 +1,7 @@
-// Edite aqui ou configure as variáveis VITE_LS_* na Vercel.
+// WhatsApp oficial da LS; e-mail e Instagram podem ser configurados na Vercel.
 export const company = {
   name: 'LS Tecnologia',
-  whatsapp: (import.meta.env.VITE_LS_WHATSAPP || '').replace(/\D/g, ''),
+  whatsapp: '5511988241182',
   email: (import.meta.env.VITE_LS_EMAIL || '').trim(),
   instagram: (import.meta.env.VITE_LS_INSTAGRAM || '').trim(),
 };

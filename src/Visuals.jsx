@@ -1,10 +1,10 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {Icon} from './icons.jsx';
 import {BrandSymbol} from './BrandSymbol.jsx';
 
 export function HeroVisual(){return <div className="hero-visual" aria-hidden="true">
-  <div className="hero-aura"/><div className="perspective-grid"/>
-  <div className="orbital-stage"><div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="orbit orbit-c"/><div className="orbit orbit-d"/>
+  <div className="hero-aura"/>
+  <div className="orbital-stage">
   <div className="core"><div className="ls-fluid-halo"/><div className="ls-fluid-halo ls-fluid-halo-secondary"/><div className="core-inner"><BrandSymbol className="core-symbol"/><small>TECHNOLOGY</small></div></div>
   <div className="satellite sat-a"><Icon name="workflow"/><div><small>01 / CONECTAR</small><b>Automações</b></div><i/></div>
   <div className="satellite sat-b"><Icon name="layers"/><div><small>02 / CONTROLAR</small><b>Sistemas</b></div><i/></div>
@@ -13,9 +13,43 @@ export function HeroVisual(){return <div className="hero-visual" aria-hidden="tr
   <div className="particle p1"/><div className="particle p2"/><div className="particle p3"/><div className="particle p4"/>
   </div><div className="visual-caption"><span className="status-dot"/> ECOSSISTEMA DIGITAL <span>LS / 01</span></div>
 </div>}
-function Window({children,title,extra}){return <div className="mock-window"><div className="window-bar"><span className="window-dots"><i/><i/><i/></span><span>{title}</span><span>{extra||'LS / DEMO'}</span></div>{children}</div>}
-function Automation(){return <div className="automation-demo"><Window title="LS / Fluxo inteligente"><div className="workflow-canvas"><div className="flow-node first"><Icon name="message"/><span><small>ENTRADA</small><b>Nova mensagem</b></span></div><div className="flow-connector"/><div className="flow-node ai"><Icon name="spark"/><span><small>PROCESSAMENTO</small><b>Agente inteligente</b></span><span className="tiny-live"/></div><div className="flow-split"/><div className="flow-bottom"><div className="flow-node"><Icon name="user"/><span><small>CRM</small><b>Lead qualificado</b></span></div><div className="flow-node"><Icon name="box"/><span><small>SISTEMA</small><b>Dados registrados</b></span></div></div><div className="flow-success"><Icon name="check" size={13}/> Fluxo concluído</div></div></Window><div className="float-chat"><div className="chat-top"><span className="chat-avatar"><Icon name="message" size={18}/></span><div><b>Assistente LS</b><small>Online · demonstração</small></div></div><div className="chat-msg">Olá! Como posso ajudar?</div><div className="chat-msg outgoing">Quero saber mais sobre os serviços.</div><div className="chat-msg">Claro! Vou te apresentar as opções. <span>✓</span></div></div></div>}
-function Systems(){return <Window title="LS / Gestão integrada"><div className="dashboard"><aside className="dash-side"><b>LS<span>.</span></b>{['home','chart','box','user'].map((x,i)=><div className={i===0?'dash-active':''} key={x}><Icon name={x} size={17}/></div>)}</aside><div className="dash-main"><div className="dash-heading"><div><small>VISÃO GERAL</small><h4>Seu negócio em números.</h4></div><span className="demo-tag">DEMO</span></div><div className="dash-kpis">{[['Receita','R$ 24.580'],['Vendas','186'],['Clientes','324']].map(([a,b])=><div key={a}><small>{a}</small><strong>{b}</strong><span>Exemplo</span></div>)}</div><div className="dash-chart"><div><b>Desempenho</b><small>Últimos meses</small></div><svg viewBox="0 0 320 112" role="img" aria-label="Gráfico de demonstração em tendência de crescimento"><defs><linearGradient id="chart-fill" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#2788ff" stopOpacity=".4"/><stop offset="1" stopColor="#2788ff" stopOpacity="0"/></linearGradient></defs>{[25,55,85].map(y=><path key={y} d={`M0 ${y}H320`} stroke="#23354d" strokeDasharray="4 5"/>)}<path d="M0 97L28 81 58 88 87 57 116 66 145 39 174 51 203 26 232 42 260 17 290 29 320 8V112H0Z" fill="url(#chart-fill)"/><path d="M0 97L28 81 58 88 87 57 116 66 145 39 174 51 203 26 232 42 260 17 290 29 320 8" stroke="#66b5ff" strokeWidth="2.5" fill="none"/></svg></div><div className="dash-table"><span>Atividade recente</span><span><i/> Sincronizado</span></div></div></div></Window>}
-function Apps(){return <div className="app-visual"><div className="app-glow"/><div className="phone-shell phone-back"><div className="notch"/><small>09:41</small><div className="phone-screen"><div className="phone-title">Minha agenda</div><div className="phone-calendar">{['S','T','Q','Q','S','S','D'].map((d,i)=><span key={i} className={i===3?'selected':''}>{d}<b>{14+i}</b></span>)}</div>{['Próximo atendimento','Minhas atividades','Notificações'].map((x,i)=><div className="phone-line" key={x}><Icon name={['calendar','check','message'][i]} size={16}/><span>{x}</span></div>)}</div></div><div className="phone-shell phone-front"><div className="notch"/><small>09:41</small><div className="phone-screen"><div className="phone-greeting">OLÁ, BEM-VINDO <Icon name="user" size={18}/></div><h4>Tudo em<br/>um só lugar.</h4><div className="phone-banner"><Icon name="spark" size={25}/><b>Uma nova<br/>experiência.</b><span>Explore seus serviços</span></div><div className="phone-icons">{['calendar','chart','message','user'].map(x=><div key={x}><Icon name={x} size={18}/></div>)}</div><div className="phone-line"><Icon name="check" size={16}/> <span>Serviços disponíveis</span></div><div className="phone-nav"><Icon name="home" size={18}/><Icon name="search" size={18}/><Icon name="user" size={18}/></div></div></div><div className="app-label"><Icon name="phone" size={18}/> Mobile first</div></div>}
-function Sites(){return <div className="site-visual"><Window title="LS / Experiência digital" extra="PREVIEW"><div className="sample-site"><div className="sample-nav"><b>STUDIO<span>.</span></b><span>HOME &nbsp; ABOUT &nbsp; CONTACT</span></div><div className="sample-copy"><small>DESIGN / EXPERIENCE</small><h4>Beyond<br/><em>ordinary.</em></h4><div className="sample-button">EXPLORE <Icon name="diagonal" size={12}/></div></div><div className="sample-sphere"><div/><div/><div/></div><div className="sample-footer">01 — DIGITAL EXPERIENCE <span>SCROLL TO DISCOVER</span></div></div></Window><div className="site-mobile"><div className="notch"/><b>STUDIO.</b><div className="mobile-art"/><h4>Beyond<br/>ordinary.</h4><span>EXPLORE ↗</span></div></div>}
-export function ServiceVisual({id}){return <div className={`service-visual visual-${id}`}><div className="demo-grid"/>{id==='automacoes'?<Automation/>:id==='sistemas'?<Systems/>:id==='aplicativos'?<Apps/>:<Sites/>}</div>}
+// Camadas conceituais de arquitetura: cada serviço é uma composição distinta.
+const architecture = {
+  automacoes: [
+    ['message','Entrada','WhatsApp, texto e áudio',['Mensagem','Áudio']],
+    ['spark','Inteligência artificial','Interpretação e qualificação',['IA','Decisão']],
+    ['workflow','Integrações','CRM, estoque e ferramentas',['CRM','Estoque']],
+    ['chart','Resultado','Registro, resposta e relatórios',['Dados','Relatórios']],
+  ],
+  sistemas: [
+    ['chart','Painel de gestão','Indicadores e operações',['Vendas','KPIs']],
+    ['layers','Regras de negócio','Processos e controle de acesso',['Regras','Acessos']],
+    ['workflow','Integrações','Comunicação entre sistemas',['API','Serviços']],
+    ['box','Base de dados','Registros centralizados',['Clientes','Dados']],
+  ],
+  aplicativos: [
+    ['phone','Interface mobile','Telas, navegação e experiência',['Android','iOS / Web']],
+    ['user','Experiência do usuário','Perfil, agenda e serviços',['Perfil','Agenda']],
+    ['bolt','Serviços do aplicativo','Notificações e operações',['Alertas','API']],
+    ['shield','Dados e acesso','Autenticação e sincronização',['Login','Dados']],
+  ],
+  sites: [
+    ['globe','Experiência visual','Design, conteúdo e animações',['Desktop','Mobile']],
+    ['code','Interface responsiva','Componentes e interações',['UI','React']],
+    ['search','Visibilidade digital','SEO e desempenho',['SEO','Performance']],
+    ['message','Conversão','Contato e captação de clientes',['WhatsApp','Leads']],
+  ],
+};
+export function ServiceVisual({id}){
+  const [exploded,setExploded]=useState(true);
+  const layers=architecture[id] || architecture.automacoes;
+  return <div className="exploded-demo">
+    <div className="exploded-toolbar"><div><small>ARQUITETURA DA SOLUÇÃO</small><strong>{exploded?'Vista explodida':'Vista integrada'}</strong></div><button type="button" className="exploded-toggle" aria-pressed={exploded} onClick={()=>setExploded(v=>!v)}><Icon name="layers" size={17}/>{exploded?'Montar':'Explodir'}</button></div>
+    <div className={`exploded-stage ${exploded?'is-exploded':'is-assembled'}`} aria-label={exploded?'Quatro camadas separadas':'Quatro camadas reunidas'}>
+      {layers.map(([icon,title,description,tags],i)=><div className="exploded-layer" key={title} style={{'--i':i,'--z':4-i}} aria-hidden={!exploded&&i!==0}>
+        <div className="exploded-layer-face"><span className="exploded-icon"><Icon name={icon} size={25}/></span><div className="exploded-layer-copy"><small>CAMADA 0{i+1}</small><strong>{title}</strong><span>{description}</span></div><div className="exploded-tags" aria-hidden="true">{tags.map(tag=><span key={tag}>{tag}</span>)}</div></div>
+      </div>)}
+    </div>
+    <div className="exploded-note" aria-live="polite"><span className="status-dot"/>{exploded?'4 camadas · 1 solução conectada':'Camadas integradas em uma única experiência'}</div>
+  </div>
+}
