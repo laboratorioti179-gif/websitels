@@ -1,10 +1,11 @@
 import React from 'react';
 import {Icon} from './icons.jsx';
+import {BrandSymbol} from './BrandSymbol.jsx';
 
 export function HeroVisual(){return <div className="hero-visual" aria-hidden="true">
   <div className="hero-aura"/><div className="perspective-grid"/>
   <div className="orbital-stage"><div className="orbit orbit-a"/><div className="orbit orbit-b"/><div className="orbit orbit-c"/><div className="orbit orbit-d"/>
-  <div className="core"><div className="core-inner"><img className="core-symbol" src="/ls-symbol.webp" alt="" /><small>TECHNOLOGY</small></div></div>
+  <div className="core"><div className="ls-fluid-halo"/><div className="ls-fluid-halo ls-fluid-halo-secondary"/><div className="core-inner"><BrandSymbol className="core-symbol"/><small>TECHNOLOGY</small></div></div>
   <div className="satellite sat-a"><Icon name="workflow"/><div><small>01 / CONECTAR</small><b>Automações</b></div><i/></div>
   <div className="satellite sat-b"><Icon name="layers"/><div><small>02 / CONTROLAR</small><b>Sistemas</b></div><i/></div>
   <div className="satellite sat-c"><Icon name="phone"/><div><small>03 / APROXIMAR</small><b>Aplicativos</b></div><i/></div>

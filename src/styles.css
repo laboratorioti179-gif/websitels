@@ -12,3 +12,71 @@
 @media(min-width:851px){.nav-wrap{display:grid;grid-template-columns:1fr auto 1fr;gap:18px}.nav-wrap>.brand{justify-self:start}.nav-wrap>.nav{grid-column:2;justify-self:center;margin:0;gap:clamp(12px,2vw,32px)}.nav-wrap>.menu-toggle{display:none}}
 @media(min-width:851px) and (max-width:1150px){.nav-wrap{display:flex;justify-content:space-between;gap:12px}.nav-wrap>.nav{gap:12px}.nav-wrap .btn-nav{padding-inline:10px}}
 @media(max-width:480px){.brand-symbol{width:48px;height:42px}}
+
+/* LS V3 — visual system 60 / 30 / 10. Proportions are compositional, not pixel quotas. */
+:root{
+  --bg:#071426;              /* 60%: deep navy / canvas */
+  --panel:#12365a;           /* 30%: ocean blue / surfaces */
+  --blue:#49c9ff;            /* 10%: luminous cyan-blue / focus */
+  --ls-primary:var(--bg);
+  --ls-secondary:var(--panel);
+  --ls-impact:var(--blue);
+  --ls-ink:#edf5ff;
+  --muted:#aec1d7;
+  --line:rgba(150,194,236,.19);
+  color:var(--ls-ink);
+  background:var(--ls-primary);
+}
+body,.solutions,.process,.faq,.footer{background:var(--ls-primary)}
+.header.scrolled{background:rgba(7,20,38,.94)}
+.hero-bg{background:radial-gradient(ellipse at 79% 43%,#12365a 0,transparent 52%),var(--ls-primary)}
+.hero-bg:after{background:linear-gradient(transparent 65%,var(--ls-primary)),repeating-linear-gradient(90deg,transparent 0 99px,#8cbcff08 100px),repeating-linear-gradient(0deg,transparent 0 99px,#8cbcff08 100px)}
+.ticker{background:#0c223b}
+.experiences,.about{background:var(--ls-secondary)}
+.contact{background:linear-gradient(125deg,var(--ls-secondary),var(--ls-primary) 72%)}
+.solution-card,.contact-form{background:linear-gradient(145deg,var(--ls-secondary),#0b213a)}
+.experience-panel{background:var(--ls-primary)}
+.service-visual,.about-art{background:radial-gradient(ellipse at 65% 45%,#1c4b75,var(--ls-secondary) 48%,var(--ls-primary) 93%)}
+.experience-tabs button{background:#0b2744;color:#c3d4e8}
+.experience-tabs button.active{background:#1d4d78;border-color:var(--ls-impact);color:var(--ls-ink);box-shadow:none}
+.experience-tabs button.active svg,.solution-link,.text-link,.hero-foot svg,.service-icon,.eyebrow,.overline,.hero-kicker{color:var(--ls-impact)}
+.service-icon,.about-points>div>span{background:#173f65;border-color:#37618b}
+.hero h1>span,.section h2>span{background:none;color:var(--ls-impact);-webkit-text-fill-color:currentColor}
+.btn-primary,.floating-contact{background:var(--ls-impact);color:#071426;border-color:transparent;box-shadow:0 8px 30px #49c9ff28}
+.btn-primary:hover,.floating-contact:hover{background:#80dbff;color:#071426;box-shadow:0 8px 30px #49c9ff45}
+.btn-nav,.btn-ghost{background:#12365a;color:var(--ls-ink);border-color:#37638c}
+.btn-nav:hover,.btn-ghost:hover{background:#1c4b75;border-color:var(--ls-impact)}
+.status-dot,.eyebrow>span,.process-step:before{background:var(--ls-impact);box-shadow:0 0 10px #49c9ff60}
+.nav>a:not(.btn):hover,.text-link:hover{color:var(--ls-impact)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline-color:var(--ls-impact)}
+.satellite{background:linear-gradient(125deg,#12365aee,#0a2038ee);border-color:#497aa84d}
+.satellite>svg{color:#91bde8}.satellite i,.particle{background:var(--ls-impact);box-shadow:0 0 8px #49c9ff70}
+.hero-aura{background:radial-gradient(ellipse,#246ba64d,transparent 68%)}
+.contact-form input,.contact-form textarea,.contact-form select{background:var(--ls-primary)}
+
+/* Organic, fluid brand motion inspired by motion design, not the How We Feel mark. */
+.ls-motion-symbol{position:relative;display:block;flex-shrink:0;aspect-ratio:497 / 434;isolation:isolate;line-height:0}
+.ls-motion-symbol>img{display:block;width:100%;height:100%;object-fit:contain;margin:0;filter:none}
+.ls-motion-ink{display:none}
+@supports ((mask-image:url('/ls-symbol.webp')) or (-webkit-mask-image:url('/ls-symbol.webp'))){
+  .ls-motion-symbol>img{opacity:0}
+  .ls-motion-ink{display:block;position:absolute;inset:0;background:linear-gradient(125deg,#3779be 0%,#62a9e5 24%,#49c9ff 43%,#2c71b6 66%,#8bdfff 84%,#3779be 100%);background-size:260% 260%;-webkit-mask:url('/ls-symbol.webp') center / contain no-repeat;mask:url('/ls-symbol.webp') center / contain no-repeat;animation:ls-ink-flow 8s ease-in-out infinite;}
+}
+.brand-symbol{width:58px;height:51px;filter:none}
+.brand-symbol .ls-motion-ink{animation-duration:13s}
+.core{width:48%;background:none;border:0;box-shadow:none;border-radius:0;transform:none;animation:ls-breathe 7s ease-in-out infinite;isolation:isolate}
+.core:before{display:none}
+.core-inner{position:relative;z-index:2;transform:none;width:100%;gap:10px;filter:drop-shadow(0 6px 14px #07142680)}
+.core-symbol{width:76%;height:auto;filter:none}
+.core-inner small{margin:0;color:#c3d9ef;font-size:clamp(6px,.8vw,10px)}
+.ls-fluid-halo{position:absolute;inset:0;z-index:-1;border-radius:44% 56% 64% 36% / 42% 39% 61% 58%;background:radial-gradient(ellipse at 36% 28%,#3474af88,#12365a 65%,#0c294966);border:1px solid #6eb5f04d;animation:ls-fluid-shape 9s ease-in-out infinite;box-shadow:0 15px 55px #07142677}
+.ls-fluid-halo-secondary{inset:8% -5% -5% 8%;opacity:.58;background:linear-gradient(145deg,#245e98,#0b2440);animation:ls-fluid-shape 11s ease-in-out -5s infinite reverse;box-shadow:none}
+.orbit{opacity:.52}.orbit-d{box-shadow:none}
+.about-symbol{width:clamp(110px,18vw,220px);margin:0 auto;animation:ls-breathe 7s ease-in-out infinite}
+.about-logo .about-symbol>img{width:100%;height:100%;margin:0;filter:none}
+@keyframes ls-ink-flow{0%,100%{background-position:0% 45%}50%{background-position:100% 65%}}
+@keyframes ls-breathe{0%,100%{transform:translateY(0) scale(1)}45%{transform:translateY(-7px) scale(1.025)}75%{transform:translateY(2px) scale(.99)}}
+@keyframes ls-fluid-shape{0%,100%{border-radius:44% 56% 64% 36% / 42% 39% 61% 58%;transform:rotate(-8deg) scale(.98)}50%{border-radius:61% 39% 42% 58% / 58% 63% 37% 42%;transform:rotate(9deg) scale(1.04)}}
+@media(max-width:850px){.nav{background:#071426f5}}
+@media(max-width:480px){.brand-symbol{width:48px;height:42px}.core-inner{gap:6px}}
+@media(prefers-reduced-motion:reduce){.ls-motion-ink,.ls-fluid-halo,.core,.about-symbol{animation:none!important}.ls-motion-ink{background-position:50% 50%}}
