@@ -1,6 +1,7 @@
 import React, {useEffect,useState} from 'react';
 import {company,services} from './config.js';
 import {Icon} from './icons.jsx';
+import {ServiceGlyph} from './ServiceGlyph.jsx';
 import {BrandSymbol} from './BrandSymbol.jsx';
 import {HeroVisual,ServiceVisual} from './Visuals.jsx';
 import {CircuitBackground} from './CircuitBackground.jsx';
@@ -20,7 +21,7 @@ function Solutions(){
     <div id="experiencias" className="service-interaction-grid" onKeyDown={e=>{if(e.key==='Escape'){setHovered(null);setPinned(null)}}}>
       {services.map(s=>{const open=active===s.id;return <article key={s.id} className={`service-interaction ${open?'is-open':''}`} onPointerEnter={e=>{if(e.pointerType==='mouse')setHovered(s.id)}} onPointerLeave={e=>{if(e.pointerType==='mouse')setHovered(null)}} onClick={e=>{if(!e.target.closest('button,a')){setHovered(null);setPinned(p=>p===s.id?null:s.id)}}}>
         <button type="button" className="service-trigger" aria-expanded={open} aria-controls={`flow-${s.id}`} onClick={()=>{setHovered(null);setPinned(p=>p===s.id?null:s.id)}}>
-          <span className="service-interaction-icon"><Icon name={s.icon} size={26}/></span><span className="service-trigger-title">{s.id==='automacoes'?'Automação de WhatsApp':s.title}</span><Icon name="chevron" size={18} className="service-chevron"/>
+          <span className="service-interaction-icon"><ServiceGlyph name={s.id} size={30}/></span><span className="service-trigger-title">{s.id==='automacoes'?'Automação de WhatsApp':s.title}</span><Icon name="chevron" size={18} className="service-chevron"/>
         </button>
         <ServiceVisual id={s.id} open={open}/>
         <div className="service-summary" aria-hidden={open}>{s.description}</div>

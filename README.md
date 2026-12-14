@@ -83,3 +83,10 @@ O vídeo real não está incluído no ZIP, pois ainda será produzido. O fallbac
 - A câmera acompanha a rolagem em ambos os sentidos, com suavização temporal, limite de seeks e imagem alternativa caso o vídeo não carregue. Não há autoplay nem som.
 - As quatro camadas dos serviços abrem em sequência e continuam flutuando suavemente enquanto abertas; ao fechar, a amplitude diminui e as camadas retornam à posição inicial. Hover, toque, clique e teclado mantêm o comportamento da V5.
 - A V6 não exige dependências adicionais. Se `VITE_LS_CIRCUIT_VIDEO` estiver configurada na Vercel, ela tem prioridade sobre o MP4 local; remova-a para usar o vídeo incluído.
+
+## V7 — tipografia e formas orgânicas
+
+- Títulos em Manrope, textos em DM Sans, carregados pelo Google Fonts com fontes de sistema como fallback.
+- Pictogramas vetoriais originais para os quatro serviços e suas etapas, também presentes na abertura.
+- Discos circulares tridimensionais com superfície líquida animada. Ao explorar, os discos se separam e revelam as etapas ao lado, preservando a interação da V6.
+- O vídeo, a paleta e os links de contato permanecem intactos.

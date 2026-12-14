@@ -1,15 +1,15 @@
 import React from 'react';
-import {Icon} from './icons.jsx';
+import {ServiceGlyph} from './ServiceGlyph.jsx';
 import {BrandSymbol} from './BrandSymbol.jsx';
 
 export function HeroVisual(){return <div className="hero-visual" aria-hidden="true">
   <div className="hero-aura"/>
   <div className="orbital-stage">
   <div className="core"><div className="ls-fluid-halo"/><div className="ls-fluid-halo ls-fluid-halo-secondary"/><div className="core-inner"><BrandSymbol className="core-symbol"/><small>TECHNOLOGY</small></div></div>
-  <div className="satellite sat-a"><Icon name="workflow"/><div><small>01 / CONECTAR</small><b>Automações</b></div><i/></div>
-  <div className="satellite sat-b"><Icon name="layers"/><div><small>02 / CONTROLAR</small><b>Sistemas</b></div><i/></div>
-  <div className="satellite sat-c"><Icon name="phone"/><div><small>03 / APROXIMAR</small><b>Aplicativos</b></div><i/></div>
-  <div className="satellite sat-d"><Icon name="globe"/><div><small>04 / DESTACAR</small><b>Sites</b></div><i/></div>
+  <div className="satellite sat-a"><ServiceGlyph name="automacoes" size={30}/><div><small>01 / CONECTAR</small><b>Automações</b></div><i/></div>
+  <div className="satellite sat-b"><ServiceGlyph name="sistemas" size={30}/><div><small>02 / CONTROLAR</small><b>Sistemas</b></div><i/></div>
+  <div className="satellite sat-c"><ServiceGlyph name="aplicativos" size={30}/><div><small>03 / APROXIMAR</small><b>Aplicativos</b></div><i/></div>
+  <div className="satellite sat-d"><ServiceGlyph name="sites" size={30}/><div><small>04 / DESTACAR</small><b>Sites</b></div><i/></div>
   <div className="particle p1"/><div className="particle p2"/><div className="particle p3"/><div className="particle p4"/>
   </div><div className="visual-caption">ECOSSISTEMA DIGITAL <span>LS / 01</span></div>
 </div>}
@@ -25,9 +25,11 @@ export function ServiceVisual({id,open}){
   return <div className={`flow-demo ${open?'flow-open':'flow-closed'}`} id={`flow-${id}`}>
     <div className="flow-stack" aria-hidden={!open}>
       {layers.map(([icon,title,description],i)=><div className="flow-layer" key={title} style={{'--i':i,'--z':4-i}}>
-        <div className="flow-drift"><div className="flow-face"><span className="flow-icon"><Icon name={icon} size={23}/></span><span className="flow-copy"><strong>{title}</strong><small>{description}</small></span></div></div>
+        <div className="flow-drift">
+          <div className="flow-face"><div className="flow-liquid"/><span className="flow-emblem"><ServiceGlyph name={i===0?id:icon} size={57}/></span></div>
+          <span className="flow-copy"><strong>{title}</strong><small>{description}</small></span>
+        </div>
       </div>)}
-      <span className="flow-cover" aria-hidden="true"><Icon name={layers[0][0]} size={42}/></span>
     </div>
   </div>
 }
