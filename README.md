@@ -90,3 +90,6 @@ O vídeo real não está incluído no ZIP, pois ainda será produzido. O fallbac
 - Pictogramas vetoriais originais para os quatro serviços e suas etapas, também presentes na abertura.
 - Discos circulares tridimensionais com superfície líquida animada. Ao explorar, os discos se separam e revelam as etapas ao lado, preservando a interação da V6.
 - O vídeo, a paleta e os links de contato permanecem intactos.
+
+## V8 — Privacidade e acessibilidade
+Páginas legais em /privacidade, /termos, /cookies, /reembolso e /acessibilidade. Aviso com armazenamento local de preferência; sem scripts de tracking ou formulário. Configurar os dados oficiais de empresa na Vercel antes do deploy. O vídeo permanece local e as fontes usam fallback do sistema (sem Google Fonts externo). Veja CHECKLIST_PRIVACIDADE.md para revisão jurídica, copyright, fornecedores, dados e testes de lançamento. Não é certificação de conformidade.

@@ -1,9 +1,9 @@
 import React,{useEffect,useRef,useState} from 'react';
 
 // Keep the video paused: document scroll drives the camera in both directions.
-const source=import.meta.env.VITE_LS_CIRCUIT_VIDEO || '/circuito-robo.mp4';
+const source='/circuito-robo.mp4';
 const poster='/circuito-robo-poster.webp';
-export function CircuitBackground(){
+export function CircuitBackground({paused=false}){
   const root=useRef(null),video=useRef(null);
   const [ready,setReady]=useState(false),[failed,setFailed]=useState(false),[reduced,setReduced]=useState(false);
   useEffect(()=>{
@@ -18,13 +18,13 @@ export function CircuitBackground(){
     function render(now){
       frame=0;
       const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
-      const target=reduced?0:Math.min(1,Math.max(0,window.scrollY/max));
+      const target=(reduced||paused)?0:Math.min(1,Math.max(0,window.scrollY/max));
       const dt=last?Math.min(50,now-last):16;last=now;
-      if(position===null||reduced)position=target;
+      if(position===null||reduced||paused)position=target;
       else position+=(target-position)*(1-Math.exp(-dt/110));
       if(Math.abs(position-target)<.0006)position=target;
       backdrop?.style.setProperty('--journey',String(position));
-      if(reduced)return;
+      if(reduced||paused)return;
       if(position!==target)schedule();
       if(!el||!Number.isFinite(el.duration)||el.duration<=0)return;
       const end=Math.max(0,el.duration-1/24);
@@ -39,10 +39,10 @@ export function CircuitBackground(){
     el?.addEventListener('loadedmetadata',schedule);el?.addEventListener('seeked',schedule);
     const resize=typeof ResizeObserver==='undefined'?null:new ResizeObserver(schedule);resize?.observe(document.body);
     schedule();return()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);el?.removeEventListener('loadedmetadata',schedule);el?.removeEventListener('seeked',schedule);resize?.disconnect();if(frame)cancelAnimationFrame(frame)};
-  },[failed,reduced]);
-  return <div className={`circuit-background ${ready&&!failed&&!reduced?'has-video':''}`} ref={root} aria-hidden="true">
+  },[failed,reduced,paused]);
+  return <div className={`circuit-background ${ready&&!failed&&!reduced&&!paused?'has-video':''}`} ref={root} aria-hidden="true">
     <div className="circuit-fallback"/>
-    {!failed&&!reduced&&<video ref={video} src={source} poster={poster} muted playsInline preload="auto" tabIndex={-1} disablePictureInPicture onLoadedData={()=>setReady(true)} onError={()=>{setFailed(true);setReady(false)}}/>}
+    {!failed&&!reduced&&!paused&&<video ref={video} src={source} poster={poster} muted playsInline preload="auto" tabIndex={-1} disablePictureInPicture onLoadedData={()=>setReady(true)} onError={()=>{setFailed(true);setReady(false)}}/>}
     <div className="circuit-shade"/>
   </div>
 }

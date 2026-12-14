@@ -1,6 +1,10 @@
 // WhatsApp oficial da LS; e-mail e Instagram podem ser configurados na Vercel.
 export const company = {
   name: 'LS Tecnologia',
+  legalName: (import.meta.env.VITE_LS_LEGAL_NAME || '').trim(),
+  cnpj: (import.meta.env.VITE_LS_CNPJ || '').trim(),
+  address: (import.meta.env.VITE_LS_ADDRESS || '').trim(),
+  privacyEmail: (import.meta.env.VITE_LS_PRIVACY_EMAIL || '').trim(),
   whatsapp: '5511988241182',
   email: (import.meta.env.VITE_LS_EMAIL || '').trim(),
   instagram: (import.meta.env.VITE_LS_INSTAGRAM || '').trim(),
