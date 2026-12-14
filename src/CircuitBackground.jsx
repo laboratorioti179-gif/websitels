@@ -1,18 +1,27 @@
 import React,{useEffect,useRef,useState} from 'react';
+import {MobileCircuit} from './MobileCircuit.jsx';
+const mobileQuery='(max-width: 850px), (hover: none) and (pointer: coarse)';
 
 // Keep the video paused: document scroll drives the camera in both directions.
 const source='/circuito-robo.mp4';
 const poster='/circuito-robo-poster.webp';
 export function CircuitBackground({paused=false}){
   const root=useRef(null),video=useRef(null);
-  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false),[reduced,setReduced]=useState(false);
+  const [ready,setReady]=useState(false),[failed,setFailed]=useState(false),[reduced,setReduced]=useState(()=>window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const [mobile,setMobile]=useState(()=>window.matchMedia(mobileQuery).matches);
+  useEffect(()=>{
+    const media=window.matchMedia(mobileQuery);const change=()=>setMobile(media.matches);change();
+    if(media.addEventListener)media.addEventListener('change',change);else media.addListener(change);
+    return()=>{if(media.removeEventListener)media.removeEventListener('change',change);else media.removeListener(change)};
+  },[]);
   useEffect(()=>{
     const media=window.matchMedia('(prefers-reduced-motion: reduce)');
-    const change=()=>setReduced(media.matches);change();media.addEventListener('change',change);
-    return()=>media.removeEventListener('change',change);
+    const change=()=>setReduced(media.matches);change();if(media.addEventListener)media.addEventListener('change',change);else media.addListener(change);
+    return()=>{if(media.removeEventListener)media.removeEventListener('change',change);else media.removeListener(change)};
   },[]);
   useEffect(()=>{
     const el=video.current, backdrop=root.current;
+    if(mobile||paused||reduced){if(paused||reduced)backdrop?.style.setProperty('--journey','0');return;}
     let frame=0,last=0,lastSeek=-Infinity,position=null;
     const schedule=()=>{if(!frame)frame=requestAnimationFrame(render)};
     function render(now){
@@ -39,10 +48,11 @@ export function CircuitBackground({paused=false}){
     el?.addEventListener('loadedmetadata',schedule);el?.addEventListener('seeked',schedule);
     const resize=typeof ResizeObserver==='undefined'?null:new ResizeObserver(schedule);resize?.observe(document.body);
     schedule();return()=>{window.removeEventListener('scroll',schedule);window.removeEventListener('resize',schedule);el?.removeEventListener('loadedmetadata',schedule);el?.removeEventListener('seeked',schedule);resize?.disconnect();if(frame)cancelAnimationFrame(frame)};
-  },[failed,reduced,paused]);
-  return <div className={`circuit-background ${ready&&!failed&&!reduced&&!paused?'has-video':''}`} ref={root} aria-hidden="true">
+  },[failed,reduced,paused,mobile]);
+  return <div className={`circuit-background ${!mobile&&ready&&!failed&&!reduced&&!paused?'has-video':''}`} ref={root} aria-hidden="true">
     <div className="circuit-fallback"/>
-    {!failed&&!reduced&&!paused&&<video ref={video} src={source} poster={poster} muted playsInline preload="auto" tabIndex={-1} disablePictureInPicture onLoadedData={()=>setReady(true)} onError={()=>{setFailed(true);setReady(false)}}/>}
+    {mobile&&!reduced&&!paused&&<MobileCircuit backdrop={root}/>}
+    {!mobile&&!failed&&!reduced&&!paused&&<video ref={video} src={source} poster={poster} muted playsInline preload="auto" tabIndex={-1} disablePictureInPicture onLoadedData={()=>setReady(true)} onError={()=>{setFailed(true);setReady(false)}}/>}
     <div className="circuit-shade"/>
   </div>
 }

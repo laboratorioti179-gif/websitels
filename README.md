@@ -93,3 +93,7 @@ O vídeo real não está incluído no ZIP, pois ainda será produzido. O fallbac
 
 ## V8 — Privacidade e acessibilidade
 Páginas legais em /privacidade, /termos, /cookies, /reembolso e /acessibilidade. Aviso com armazenamento local de preferência; sem scripts de tracking ou formulário. Configurar os dados oficiais de empresa na Vercel antes do deploy. O vídeo permanece local e as fontes usam fallback do sistema (sem Google Fonts externo). Veja CHECKLIST_PRIVACIDADE.md para revisão jurídica, copyright, fornecedores, dados e testes de lançamento. Não é certificação de conformidade.
+
+### V10 — fundo cinematográfico no celular
+
+Em telas até 850 px ou dispositivos de toque com ponteiro primário impreciso, o vídeo é apresentado por 160 quadros extraídos do MP4 original (16 quadros por segundo), em 20 folhas WebP locais. `src/MobileCircuit.jsx` controla o desenho em canvas conforme a rolagem, sem depender de autoplay ou de busca de vídeo pausado. As folhas são carregadas sob demanda e a memória de quadros é limitada. O desktop continua usando o MP4. A opção Pausar movimentos e a preferência do sistema por movimento reduzido continuam sendo respeitadas. Publique a pasta `public/circuito-frames` junto com os arquivos de código; ela é necessária para o fundo móvel. O aviso de privacidade, as configurações jurídicas e os demais componentes permanecem inalterados.
